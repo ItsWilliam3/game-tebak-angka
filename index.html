@@ -1,216 +1,475 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Game Tebak Angka Modern</title>
-    <style>
-        body {
-            background-color: #222831;
-            color: #ececec;
-            font-family: sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-        }
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
 
-        .game-container {
-            background-color: #393e46;
-            padding: 30px;
-            border-radius: 15px;
-            text-align: center;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-            max-width: 400px;
-        }
+<title>Game Tebak Angka</title>
 
-        h1 {
-            margin-top: 0;
-            color: #00adb5;
-        }
+<style>
 
-        p {
-            color: #b5b5b5;
-            line-height: 1.5;
-            margin-bottom: 25px;
-        }
+body{
+background:#222831;
+color:#ececec;
 
-        .info-skor {
-            background-color: #222831;
-            padding: 10px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            font-size: 14px;
-            display: flex;
-            justify-content: space-around;
-        }
+font-family:sans-serif;
 
-        input {
-            padding: 12px;
-            font-size: 16px;
-            border-radius: 8px;
-            border: 2px solid #393e46;
-            background-color: #eeeeee;
-            width: 50%;
-            margin-right: 10px;
-            outline: none;
-            color: #222831;
-        }
+display:flex;
 
-        button {
-            padding: 12px 24px;
-            font-size: 16px;
-            background-color: #00adb5;
-            color: white;
-            border-radius: 8px;
-            border: none;
-            cursor: pointer;
-            font-weight: bold;
-            transition: 0.2s;
-        }
+justify-content:center;
 
-        button:hover {
-            background-color: #00f2fe;
-            transform: scale(1.05);
-        }
-    </style>
+align-items:center;
+
+height:100vh;
+
+margin:0;
+}
+
+.game-container{
+
+background:#393e46;
+
+padding:30px;
+
+border-radius:15px;
+
+text-align:center;
+
+max-width:420px;
+
+box-shadow:
+0 10px 25px
+rgba(0,0,0,.3);
+
+}
+
+h1{
+
+margin-top:0;
+
+color:#00adb5;
+
+}
+
+p{
+
+color:#b5b5b5;
+
+}
+
+.info-skor{
+
+display:flex;
+
+justify-content:space-around;
+
+background:#222831;
+
+padding:10px;
+
+border-radius:8px;
+
+margin-bottom:20px;
+
+}
+
+input{
+
+padding:12px;
+
+font-size:16px;
+
+border-radius:8px;
+
+border:none;
+
+width:140px;
+
+}
+
+button{
+
+padding:12px 24px;
+
+font-size:16px;
+
+background:#00adb5;
+
+color:white;
+
+border:none;
+
+border-radius:8px;
+
+cursor:pointer;
+
+margin-left:10px;
+
+}
+
+button:hover{
+
+transform:scale(1.05);
+
+}
+
+</style>
+
 </head>
+
 <body>
 
- <div class="game-container">
-    <h1>Game Tebak Angka</h1>   
-    <p>Masukkan angka dari 1 sampai 1000, lalu tebak apakah tebakanmu benar!</p>
-    
-    <div class="info-skor">
-        <div>Tebakan: <span id="info-jalan">0</span></div>
-        <div>Rekor Terbaik: <span id="info-rekor">-</span></div>
-    </div>
+<div class="game-container">
 
-    <input type="number" placeholder="Angka...">
-    <button>Tebak!</button>
- </div>
+<h1>Game Tebak Angka</h1>
 
- <script>// 1. Siapkan wadah variabel game
-    let angkaRahasia;
-    let jumlahTebakan = 0;
-    
-    // Ambil rekor lama dari memori browser (berupa string teks)
-    // let rekorTerbaik = localStorage.getItem('rekorTebakan'); 
+<p>
+Tebak angka
+1 sampai 1000
+</p>
 
-    // 2. Ambil elemen HTML ke JavaScript (Cukup tulis 1 kali saja)
-    const tombol = document.querySelector('button');
-    const kotakInput = document.querySelector('input');
-    const teksTebakanJalan = document.getElementById('info-jalan');
-    const teksRekor = document.getElementById('info-rekor');
+<div class="info-skor">
 
-    // Jika ada rekor lama, ubah dari teks menjadi angka murni agar bisa diadu matematika
-if (
-rekorTerbaik === null ||
-jumlahTebakan < rekorTerbaik
-) {
+<div>
+Tebakan:
+<span id="info-jalan">
+0
+</span>
+</div>
 
-    rekorTerbaik =
-    jumlahTebakan;
+<div>
+Rekor:
+<span id="info-rekor">
+-
+</span>
+</div>
 
-    teksRekor.innerText =
-    rekorTerbaik + " x";
+</div>
 
-    await simpanRekor(
-        jumlahTebakan
-    );
+<input
+id="angka"
+type="number"
+placeholder="Angka"
+min="1"
+max="1000"
+>
+
+<button id="tebak">
+
+Tebak!
+
+</button>
+
+</div>
+
+<script>
+
+let angkaRahasia;
+
+let jumlahTebakan=0;
+
+let rekorTerbaik=null;
+
+const tombol=
+document.getElementById(
+"tebak"
+);
+
+const input=
+document.getElementById(
+"angka"
+);
+
+const teksTebakan=
+document.getElementById(
+"info-jalan"
+);
+
+const teksRekor=
+document.getElementById(
+"info-rekor"
+);
+
+
+
+// ambil rekor dari mysql
+
+async function loadRekor(){
+
+try{
+
+const res=
+await fetch(
+"get_score.php"
+);
+
+const data=
+await res.json();
+
+if(
+data.terbaik
+){
+
+rekorTerbaik=
+Number(
+data.terbaik
+);
+
+teksRekor.innerText=
+rekorTerbaik
++" x";
+
 }
 
-    // 3. Fungsi reset game untuk mengacak angka baru
-    function mulaiGameBaru() {
-        angkaRahasia = Math.floor(Math.random() * 1000) + 1;
-        jumlahTebakan = 0; 
-        teksTebakanJalan.innerText = jumlahTebakan;
-        kotakInput.value = '';
-        kotakInput.focus();
-    }
+}catch(e){
 
-    // 4. Jalankan game pertama kali saat web dibuka
-     async function loadRekor() {
+console.log(
+"Gagal load rekor"
+);
 
-    const response =
-    await fetch("get_score.php");
-
-    const data =
-    await response.json();
-
-    if (data.terbaik) {
-        rekorTerbaik =
-        Number(data.terbaik);
-
-        teksRekor.innerText =
-        rekorTerbaik + " x";
-    }
 }
 
-async function simpanRekor(jumlah) {
-
-    await fetch(
-        "save_score.php",
-        {
-            method: "POST",
-
-            headers: {
-                "Content-Type":
-                "application/json"
-            },
-
-            body:
-            JSON.stringify({
-                nama: "Player",
-                jumlah: jumlah
-            })
-        }
-    );
 }
-    mulaiGameBaru();
-    loadRekor();
-    // 5. Logika utama saat tombol "Tebak!" diklik
-    tombol.addEventListener('click', function() {
-        const tebakanPemain = Number(kotakInput.value);
 
-        // Validasi input kosong
-        if (kotakInput.value === "") {
-            alert('Ketik angkamu dulu bos! 📋');
-            return;
-        }
 
-        // Hitung jumlah tebakan berjalan
-        jumlahTebakan++; 
-        teksTebakanJalan.innerText = jumlahTebakan; 
 
-        // Pengecekan tebakan
-        if (tebakanPemain === angkaRahasia) {
-            alert(`SELAMAT! Tebakan kamu BENAR! 🎉\nKamu berhasil menebak dalam ${jumlahTebakan} kali percobaan.`);
+// simpan ke mysql
 
-            // Logika adu rekor: pemenang adalah yang jumlah tebakannya paling sedikit
-            if (rekorTerbaik === null || jumlahTebakan < rekorTerbaik) {
-                rekorTerbaik = jumlahTebakan;
-                teksRekor.innerText = rekorTerbaik + " x";
-                
-                // Simpan ke memori permanen browser
-                localStorage.setItem('rekorTebakan', rekorTerbaik);
-                
-                alert('WIDIH! Kamu memecahkan REKOR BARU! 👑');
-            }
+async function simpanRekor(
+jumlah
+){
 
-            mulaiGameBaru(); 
-        } else if (tebakanPemain < angkaRahasia) {
-            alert('YAH SALAH! Angka tebakanmu TERLALU KECIL 👇. Coba angka yang lebih besar!');
-            kotakInput.value = '';
-            kotakInput.focus();
-        } else {
-            alert('YAH SALAH! Angka tebakanmu TERLALU BESAR 👆. Coba angka yang lebih kecil!');
-            kotakInput.value = '';
-            kotakInput.focus();
-        }
-    });
- </script>
+try{
+
+await fetch(
+"save_score.php",
+{
+
+method:"POST",
+
+headers:{
+"Content-Type":
+"application/json"
+},
+
+body:
+JSON.stringify({
+
+nama:
+"Player",
+
+jumlah:
+jumlah
+
+})
+
+}
+
+);
+
+}catch(e){
+
+console.log(
+"gagal simpan"
+);
+
+}
+
+}
+
+
+
+// reset game
+
+function mulaiGameBaru(){
+
+angkaRahasia=
+
+Math.floor(
+
+Math.random()
+
+*1000
+
+)+1;
+
+jumlahTebakan=0;
+
+teksTebakan.innerText=0;
+
+input.value='';
+
+input.focus();
+
+}
+
+mulaiGameBaru();
+
+loadRekor();
+
+
+
+// tombol tebak
+
+tombol.addEventListener(
+
+"click",
+
+async function(){
+
+const tebakan=
+
+Number(
+input.value
+);
+
+if(
+input.value===""
+){
+
+alert(
+"Masukkan angka dulu"
+);
+
+return;
+
+}
+
+jumlahTebakan++;
+
+teksTebakan.innerText=
+
+jumlahTebakan;
+
+
+
+if(
+tebakan===
+angkaRahasia
+){
+
+alert(
+
+"BENAR!\n"
+
++
+
+jumlahTebakan
+
++
+
+" kali tebakan"
+
+);
+
+if(
+
+rekorTerbaik===null
+
+||
+
+jumlahTebakan
+
+<
+
+rekorTerbaik
+
+){
+
+rekorTerbaik=
+
+jumlahTebakan;
+
+teksRekor.innerText=
+
+rekorTerbaik
+
++" x";
+
+await simpanRekor(
+
+jumlahTebakan
+
+);
+
+alert(
+
+"REKOR BARU!"
+
+);
+
+}
+
+mulaiGameBaru();
+
+}
+
+else if(
+
+tebakan
+<
+angkaRahasia
+
+){
+
+alert(
+
+"Terlalu kecil"
+
+);
+
+input.value='';
+
+}
+
+else{
+
+alert(
+
+"Terlalu besar"
+
+);
+
+input.value='';
+
+}
+
+input.focus();
+
+}
+
+);
+
+
+
+// enter
+
+input.addEventListener(
+
+"keydown",
+
+function(e){
+
+if(
+
+e.key
+
+===
+
+"Enter"
+
+){
+
+tombol.click();
+
+}
+
+}
+
+);
+
+</script>
 
 </body>
 </html>
