@@ -96,7 +96,7 @@
     let jumlahTebakan = 0;
     
     // Ambil rekor lama dari memori browser (berupa string teks)
-    let rekorTerbaik = localStorage.getItem('rekorTebakan'); 
+    // let rekorTerbaik = localStorage.getItem('rekorTebakan'); 
 
     // 2. Ambil elemen HTML ke JavaScript (Cukup tulis 1 kali saja)
     const tombol = document.querySelector('button');
@@ -105,10 +105,21 @@
     const teksRekor = document.getElementById('info-rekor');
 
     // Jika ada rekor lama, ubah dari teks menjadi angka murni agar bisa diadu matematika
-    if (rekorTerbaik !== null) {
-        rekorTerbaik = Number(rekorTerbaik); 
-        teksRekor.innerText = rekorTerbaik + " x";
-    }
+if (
+rekorTerbaik === null ||
+jumlahTebakan < rekorTerbaik
+) {
+
+    rekorTerbaik =
+    jumlahTebakan;
+
+    teksRekor.innerText =
+    rekorTerbaik + " x";
+
+    await simpanRekor(
+        jumlahTebakan
+    );
+}
 
     // 3. Fungsi reset game untuk mengacak angka baru
     function mulaiGameBaru() {
@@ -120,8 +131,45 @@
     }
 
     // 4. Jalankan game pertama kali saat web dibuka
-    mulaiGameBaru();
+     async function loadRekor() {
 
+    const response =
+    await fetch("get_score.php");
+
+    const data =
+    await response.json();
+
+    if (data.terbaik) {
+        rekorTerbaik =
+        Number(data.terbaik);
+
+        teksRekor.innerText =
+        rekorTerbaik + " x";
+    }
+}
+
+async function simpanRekor(jumlah) {
+
+    await fetch(
+        "save_score.php",
+        {
+            method: "POST",
+
+            headers: {
+                "Content-Type":
+                "application/json"
+            },
+
+            body:
+            JSON.stringify({
+                nama: "Player",
+                jumlah: jumlah
+            })
+        }
+    );
+}
+    mulaiGameBaru();
+    loadRekor();
     // 5. Logika utama saat tombol "Tebak!" diklik
     tombol.addEventListener('click', function() {
         const tebakanPemain = Number(kotakInput.value);
